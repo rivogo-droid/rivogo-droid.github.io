@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Eclipse – Die letzte Laternenträgerin</title>
+<meta name="description" content="Project Eclipse – ein dunkel-niedliches Action-Roguelike für Android und iPhone. 50 Ebenen, 50 Bosse, über 140 Monster.">
+<meta property="og:title" content="Project Eclipse"><meta property="og:description" content="Ein dunkel-niedliches Action-Roguelike: 50 Ebenen, 50 Bosse, eine Laterne.">
+<meta property="og:image" content="img/hero_bg.jpg"><meta name="theme-color" content="#0d0915">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Head;src:url(fonts/heading.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Body;src:url(fonts/body.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Body;font-weight:700;src:url(fonts/body_bold.woff2) format("woff2");font-display:swap}
+:root{--bg:#0d0915;--bg2:#160f22;--card:#1c1429;--ink:#f1eadf;--soft:#bfb3cf;--gold:#efc46a;--gold2:#b8862f;--line:#33264a;--glow:rgba(239,196,106,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.65 Body,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}a{color:var(--gold)}
+h1,h2,h3{font-family:Head,Georgia,serif;font-weight:400;letter-spacing:.01em;line-height:1.15}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(13,9,21,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;height:3.4rem}
+.top img{width:2rem;height:2rem;border-radius:.5rem}.top b{font-family:Head,serif;font-weight:400;font-size:1.25rem;color:var(--gold);white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--soft);text-decoration:none;font-size:.95rem;white-space:nowrap}.top nav a:hover{color:var(--gold)}
+/* hero */
+.hero{position:relative;min-height:min(46rem,92vh);display:grid;place-items:center;text-align:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 38%,rgba(13,9,21,0) 0,rgba(13,9,21,.45) 55%,var(--bg) 100%),url(img/hero_bg.jpg) center 35%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:9rem;background:linear-gradient(transparent,var(--bg))}
+.hero .in{position:relative;z-index:1;padding:4rem 1rem 5rem}
+.hero .logo{width:min(34rem,92vw);margin:0 auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.8))}
+.tag{font-family:Head,serif;color:var(--gold);font-size:clamp(1.35rem,4.5vw,2rem);margin:.6rem 0 1.1rem;text-shadow:0 2px 12px #000}
+.pill{display:inline-block;border:1px solid var(--gold2);color:var(--gold);background:rgba(13,9,21,.6);border-radius:2rem;padding:.35rem 1rem;font-size:.92rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:.7rem 1.3rem;border-radius:.9rem;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.gold{background:linear-gradient(#f6d27e,#c8963a);color:#241606;box-shadow:0 6px 24px var(--glow)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(28,20,41,.75)}
+/* sections */
+section{padding:3.5rem 0}section h2{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--gold);margin:0 0 .6rem;text-align:center}
+.sub{color:var(--soft);text-align:center;max-width:42rem;margin:0 auto 2rem}
+.lead{font-size:1.2rem;text-align:center;max-width:44rem;margin:0 auto;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:2.2rem auto 0;max-width:52rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem .5rem;text-align:center}
+.stat b{display:block;font-family:Head,serif;font-weight:400;font-size:2.2rem;color:var(--gold);line-height:1}.stat span{color:var(--soft);font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:linear-gradient(180deg,#21182f,var(--card));border:1px solid var(--line);border-radius:1rem;padding:1.2rem 1.3rem}
+.card h3{margin:0 0 .4rem;color:var(--gold);font-size:1.35rem}.card p{margin:0;color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+figure{margin:0}figure img{border-radius:.9rem;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+figcaption{color:var(--soft);font-size:.93rem;margin:.45rem .2rem 0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;margin-bottom:2rem}
+.story.rev .txt{order:-1}.story img{border-radius:1rem;border:1px solid var(--line)}
+.story h3{color:var(--gold);font-size:1.6rem;margin:0 0 .5rem}.story p{color:var(--soft);margin:0}
+.band{background:radial-gradient(ellipse at 50% 0,#22183a 0,var(--bg2) 70%);border-block:1px solid var(--line)}
+.heroes{width:100%;max-width:min(34rem,100%);margin:0 auto 1.2rem}
+.hnames{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:44rem;margin:0 auto;text-align:center}
+.hnames b{font-family:Head,serif;font-weight:400;font-size:1.4rem;color:var(--gold);display:block}.hnames span{color:var(--soft);font-size:.93rem}
+.gallery img{border-radius:1rem;margin:0 auto}
+.faq{max-width:46rem;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:.9rem;margin-bottom:.7rem;padding:0 1.1rem}
+summary{cursor:pointer;min-height:3.2rem;display:flex;align-items:center;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:1.4rem}
+details[open] summary:after{content:"–"}details p{margin:0 0 1rem;color:var(--soft)}
+.contact{text-align:center}.contact .btn{margin-top:.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--soft);font-size:.92rem;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;margin-bottom:.8rem}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.shots{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story.rev .txt{order:0}
+ .hnames{grid-template-columns:1fr}.top nav a.hide{display:none}section{padding:2.6rem 0}}
+@media (prefers-reduced-motion:no-preference){.hero .logo{animation:rise 1.2s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style></head><body>
+<header class="top"><div class="wrap"><img src="img/icon.png" alt=""><b>Project Eclipse</b>
+<nav aria-label="Seitenbereiche"><a href="#spiel">Spiel</a><a href="#bilder">Bilder</a><a href="#geschichte" class="hide">Geschichte</a><a href="#bosse">Bosse</a><a href="#fragen">Fragen</a><a href="#english" class="hide">English</a></nav></div></header>
+
+<div class="hero"><div class="in">
+<img class="logo" src="img/logo.png" alt="Project Eclipse">
+<div class="tag">Die letzte Laternenträgerin</div>
+<span class="pill">Bald für Android &amp; iPhone · kostenlos</span>
+<div class="cta"><a class="btn gold" href="#bilder">Bilder ansehen</a><a class="btn ghost" href="#fragen">Häufige Fragen</a></div>
+</div></div>
+
+<main>
+<section id="spiel"><div class="wrap">
+<p class="lead">Die Sonne ist verschlungen, die Welt versinkt in Finsternis. Mit nichts als einer Laterne steigst du hinab – durch verwunschene Wälder, eisige Grotten und schwebende Tempel – und stellst dich den Hütern der Dunkelheit. Jeder Lauf ist anders.</p>
+<div class="stats"><div class="stat"><b>50</b><span>Ebenen</span></div><div class="stat"><b>50</b><span>Bosse</span></div><div class="stat"><b>140+</b><span>Monster</span></div><div class="stat"><b>140+</b><span>Relikte</span></div></div>
+</div></section>
+
+<section><div class="wrap cards">
+<div class="card"><h3>Schnelle Kämpfe</h3><p>Ausweichen, zielen, überleben: Jeder Gegner kündigt seine Angriffe an – wer genau hinschaut, kommt durch.</p></div>
+<div class="card"><h3>Relikte kombinieren</h3><p>Über 140 Relikte verwandeln deine Schüsse. Zusammen ergeben sie neue Kräfte – kein Lauf gleicht dem anderen.</p></div>
+<div class="card"><h3>Zehn Reiche</h3><p>Jedes Reich hat eigene Räume, Fallen, Musik und Monster – und am Ende jeder Ebene wartet ein Boss.</p></div>
+<div class="card"><h3>Kostenlos &amp; fair</h3><p>Ohne Konto spielbar, dein Spielstand bleibt auf deinem Gerät. Werbung nur freiwillig gegen Belohnung oder kurz zwischen zwei Läufen.</p></div>
+</div></section>
+
+<section id="bilder" class="band"><div class="wrap">
+<h2>Aus dem Spiel</h2><p class="sub">Echte Aufnahmen aus der aktuellen Fassung.</p>
+<div class="shots">
+<figure><img src="img/shot_boss.jpg" alt="Kampf gegen einen Boss" loading="lazy"><figcaption>Bosskampf: jeder Hüter mit eigenen Angriffen und Phasen</figcaption></figure>
+<figure><img src="img/shot_intro.jpg" alt="Auftritt des Eulenwächters" loading="lazy"><figcaption>Ulmengrau, der Eulenwächter, betritt die Arena</figcaption></figure>
+<figure><img src="img/shot_curse.jpg" alt="Raum voller Geschosse" loading="lazy"><figcaption>Verfluchte Räume: hohes Risiko, große Beute</figcaption></figure>
+<figure><img src="img/shot_drake.jpg" alt="Boss Knochendrache" loading="lazy"><figcaption>Der Knochendrache Pyrrhos</figcaption></figure>
+<figure><img src="img/shot_wave.jpg" alt="Wellenraum" loading="lazy"><figcaption>Wellenräume: halte durch, bis die letzte Welle fällt</figcaption></figure>
+<figure><img src="img/shot_menu.jpg" alt="Hauptmenü mit Sonnenfinsternis" loading="lazy"><figcaption>Die Zuflucht: Expeditionen, Tageslauf, Talente und Kodex</figcaption></figure>
+</div></div></section>
+
+<section id="geschichte"><div class="wrap">
+<h2>Die Geschichte</h2><p class="sub">Erzählt in gemalten Bildern zwischen den Kämpfen.</p>
+<div class="story"><img src="img/story_pro_world.jpg" alt="Die Welt vor der Finsternis" loading="lazy"><div class="txt"><h3>Eine Welt voller Licht</h3><p>Einst lebten die kleinen Völker friedlich unter der Sonne, behütet von uralten Wächtern.</p></div></div>
+<div class="story rev"><img src="img/story_pro_monsters.jpg" alt="Die Monster kommen" loading="lazy"><div class="txt"><h3>Dann kam die Finsternis</h3><p>Die Sonne verschwand, die Wächter wurden zu Monstern. Nur eine kleine Laterne brennt noch.</p></div></div>
+<div class="story"><img src="img/story_fin_raise.jpg" alt="Die Helden erheben die Laterne" loading="lazy"><div class="txt"><h3>Drei gegen die Dunkelheit</h3><p>Motte, Krähchen und Hutzel ziehen los, um die Wächter zu befreien und das Licht zurückzuholen.</p></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Die Helden</h2><p class="sub">Drei Freunde, drei Spielweisen.</p>
+<img class="heroes" src="img/heroes.webp" alt="Motte, Krähchen und Hutzel" loading="lazy">
+<div class="hnames"><div><b>Motte</b><span>Die Laternenträgerin. Feuert Mondfunken und hält mit einem Schleier-Herz mehr aus.</span></div>
+<div><b>Krähchen</b><span>Der Schatzsammler. Flink, schwer zu treffen, schießt schnell.</span></div>
+<div><b>Hutzel</b><span>Der Hüter der Zeit. Langsam, aber wuchtig – seine Lichtkugeln zersplittern.</span></div></div>
+</div></section>
+
+<section id="bosse"><div class="wrap gallery">
+<h2>50 Bosse</h2><p class="sub">Von der Brombeerhexe Nessel bis zum Abgrundmaul Nyx – jeder Hüter kämpft anders.</p>
+<img src="img/bosses50.webp" alt="Alle 50 Bosse von Project Eclipse" loading="lazy">
+</div></section>
+
+<section class="band"><div class="wrap gallery">
+<h2>Kostüme</h2><p class="sub">Zieh deinen Helden an, wie du willst – reine Optik, sie machen nicht stärker.</p>
+<img src="img/costumes.webp" alt="Kostüme für Motte und Krähchen" loading="lazy">
+</div></section>
+
+<section id="fragen"><div class="wrap">
+<h2>Häufige Fragen</h2>
+<div class="faq">
+<details><summary>Was kostet das Spiel?</summary><p>Nichts. Project Eclipse ist kostenlos. Es gibt optionale Käufe (Mondperlen, Starterpaket, Gönner-Paket). Das ganze Spiel lässt sich ohne Kauf durchspielen.</p></details>
+<details><summary>Gibt es Werbung?</summary><p>Ja, aber zurückhaltend: Freiwillige Werbung bringt dir eine Belohnung. Kurze Pausen-Werbung gibt es höchstens zwischen zwei Läufen, nie mitten im Kampf, und nicht in den ersten Läufen. Mit dem Gönner-Paket ist die Werbung ganz weg.</p></details>
+<details><summary>Brauche ich ein Konto?</summary><p>Nein. Dein Spielstand liegt nur auf deinem Gerät. Wir haben keine Server und speichern keine Daten über dich.</p></details>
+<details><summary>Ab welchem Alter?</summary><p>Das Spiel richtet sich an Spielerinnen und Spieler ab 16 Jahren.</p></details>
+<details><summary>Wann erscheint es?</summary><p>Project Eclipse ist in Entwicklung und erscheint für Android und iPhone. Den Termin geben wir hier bekannt.</p></details>
+<details><summary>Ich habe einen Fehler gefunden.</summary><p>Danke! Schreib uns an <a href="mailto:Rivo.studio@hotmail.com">Rivo.studio@hotmail.com</a> – am besten mit Handy-Modell und einer kurzen Beschreibung.</p></details>
+</div></div></section>
+
+<section class="contact band"><div class="wrap">
+<h2>Kontakt &amp; Hilfe</h2><p class="sub">Fragen, Wünsche oder Probleme? Wir antworten gern.</p>
+<a class="btn gold" href="mailto:Rivo.studio@hotmail.com">E-Mail schreiben</a>
+</div></section>
+
+<section id="english"><div class="wrap">
+<h2>English</h2>
+<p class="lead">The sun has been swallowed. With nothing but a lantern, descend through 50 floors of a dark-cute action roguelike, combine over 140 relics that transform your shots and face 50 bosses. Free to play, optional rewarded ads and optional in-app purchases. No account needed – your save stays on your device. Contact: <a href="mailto:Rivo.studio@hotmail.com">Rivo.studio@hotmail.com</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="imprint.html">Legal notice</a><a href="privacy.html">Privacy policy</a></nav>
+© 2026 Oliver Keceli · Project Eclipse
+</div></footer>
+</body></html>
