@@ -1,0 +1,2 @@
+Schriften: Grenze Gotisch (heading.woff2) und Alegreya Sans (body*.woff2)
+Lizenz: SIL Open Font License 1.1 – https://openfontlicense.org
