@@ -1,0 +1,17 @@
+/* the store button and its help card, used by the page and the playable round */
+.get{display:flex;align-items:center;justify-content:center;max-width:400px;min-height:62px;margin:0 auto;padding:6px 20px;border-radius:40px;border:3px solid #7dffb0;background:linear-gradient(#25d864,#0a9c3e 55%,#078035);box-shadow:inset 0 5px 8px rgba(255,255,255,.4),0 6px 22px rgba(0,190,90,.4);color:#fff;font:800 23px/1.1 "Baloo 2",system-ui,sans-serif;text-decoration:none;text-shadow:0 2px 3px rgba(0,60,20,.75);transition:transform .12s}
+.get:active{transform:scale(.96)}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+dialog{box-sizing:border-box;width:min(420px,calc(100vw - 28px));padding:24px 22px;border:2px solid #5b7cff;border-radius:26px;background:#120d4c;color:#eaf1ff}
+dialog::backdrop{background:rgba(2,3,30,.78)}
+dialog h3{margin:0 0 12px;font-size:25px;line-height:1.15;font-weight:800}
+dialog ol{margin:0 0 18px;padding-left:1.3em}
+dialog li{padding:4px 0}
+dialog button{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:30px;border:2px solid #6f8dff;background:#253aa8;color:#fff;font:700 18px "Baloo 2",system-ui,sans-serif}
+dialog button.plain{border-color:transparent;background:none;color:#b9c8f2}
+.url{display:block;margin-top:10px;padding:10px;border-radius:12px;background:#070632;font-size:14px;word-break:break-all;-webkit-user-select:all;user-select:all}
+@media(prefers-reduced-motion:no-preference){
+ .get{animation:pulse 2.6s ease-in-out infinite}
+ @keyframes pulse{50%{box-shadow:inset 0 5px 8px rgba(255,255,255,.4),0 6px 34px rgba(40,255,130,.75)}}
+}
+dialog p{margin:0}
