@@ -45,8 +45,7 @@ footer .get{box-sizing:border-box;margin:0 0 0 auto;width:min(70px,19vw);min-hei
 #card:not([hidden])~footer .get{visibility:hidden}
 /* a phone's browser lets sound start only after a tap: one tap starts the music and the game together */
 #sound{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:0 0 12vh;border:0;background:rgba(2,3,30,.5);color:#fff;touch-action:manipulation}
-#sound span{display:flex;align-items:center;gap:10px;min-height:74px;padding:4px 34px 4px 24px;border-radius:44px;border:3px solid #7dffb0;background:linear-gradient(#25d864,#0a9c3e 55%,#078035);box-shadow:inset 0 5px 8px rgba(255,255,255,.4),0 8px 30px rgba(0,0,0,.55);font:800 27px "Baloo 2",system-ui,sans-serif;white-space:nowrap;text-shadow:0 2px 3px rgba(0,50,20,.7)}
-#sound img{width:44px;height:44px}
+#sound span{display:flex;align-items:center;gap:10px;min-height:74px;padding:4px 40px;border-radius:44px;border:3px solid #7dffb0;background:linear-gradient(#25d864,#0a9c3e 55%,#078035);box-shadow:inset 0 5px 8px rgba(255,255,255,.4),0 8px 30px rgba(0,0,0,.55);font:800 27px "Baloo 2",system-ui,sans-serif;white-space:nowrap;text-shadow:0 2px 3px rgba(0,50,20,.7)}
 #card{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(2,3,30,.78);padding:20px}
 #card>div{width:min(380px,100%);box-sizing:border-box;padding:26px 22px;text-align:center;border:2px solid #5b7cff;border-radius:26px;background:#120d4c}
 #card h1{margin:0;font-size:36px;line-height:1.1;font-weight:800;color:#ffd34d}
@@ -64,7 +63,7 @@ footer .get{box-sizing:border-box;margin:0 0 0 auto;width:min(70px,19vw);min-hei
 <div id="turn"><span id="turntext"></span></div>
 <div id="loading"><img src="../img/icon.png" alt="Jelly Fiesta"><div id="track"><div id="bar"></div></div><div id="ltext"></div></div>
 <div id="card" role="dialog" aria-modal="true" aria-labelledby="c-title" hidden><div><h1 id="c-title"></h1><p id="c-sub"></p><a class="get" id="c-get" href="https://apps.apple.com/app/id6850311318"></a><button id="c-btn" type="button"></button></div></div>
-<button id="sound" type="button" hidden><span><img src="assets/ui_music.webp" alt=""><b></b></span></button>
+<button id="sound" type="button" hidden><span><b></b></span></button>
 <footer><a id="back" href="../info.html">i</a><a class="get" id="get" href="https://apps.apple.com/app/id6850311318"></a></footer>
 <script src="../store.js?v=98afe5ba"></script>
 <script src="game.min.js?v=0c2c2930"></script>
