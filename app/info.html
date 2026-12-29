@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jelly Fiesta – 11 Puzzles. 1 App.</title>
 <meta name="description" content="Elf Puzzlespiele in einer App. Kostenlos für iPhone und iPad.">
@@ -52,6 +54,7 @@ footer a{color:inherit;display:inline-block;padding:10px 8px}
  .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;max-width:940px}
  .facts li,.facts li:first-child{border:0}
 }
+footer p{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.45;color:#b9c8f2;text-align:center}
 </style>
 </head>
 <body>
@@ -70,26 +73,12 @@ footer a{color:inherit;display:inline-block;padding:10px 8px}
 <li><b data-t="f3">Kostenlos</b><span data-t="f3s">Für iPhone und iPad. Mit Werbung.</span></li>
 </ul>
 </main>
-<footer><a href="../jelly/privacy.html#imprint" data-t="imp">Impressum</a><a href="../jelly/privacy.html" data-t="priv">Datenschutz</a></footer>
+<footer><a href="../jelly/privacy.html#imprint" data-t="imp">Impressum</a><a href="../jelly/privacy.html" data-t="priv">Datenschutz</a><p data-t="web">Diese Seite setzt keine Cookies, misst nichts und speichert nichts auf deinem Gerät. Sie liegt bei GitHub Pages (GitHub Inc., USA). GitHub verarbeitet beim Aufruf technisch deine IP-Adresse, damit die Seite sicher ausgeliefert werden kann (Art. 6 Abs. 1 lit. f DSGVO). Verantwortlich: siehe Impressum.</p></footer>
 <div class="bar">
 <a class="get" id="get" href="https://apps.apple.com/app/id6850311318" data-t="get">Kostenlos laden</a>
 <p class="note" id="note" data-t="note">Öffnet den App Store</p>
 </div>
-<script src="store.js?v=2beea27f"></script>
-<script>
-(function(){
-var EN={h1:'11 puzzles. <b>1 app.</b>',lead:'Pop blocks, link fruits, rescue the Jellies.',shots:'See the game',
-f1:'Over 1,000 levels',f1s:'Plus a new daily challenge every day.',f2:'Works without Wi-Fi',f2s:'On the bus, on a plane, anywhere.',
-f3:'Free',f3s:'For iPhone and iPad. Contains ads.',imp:'Legal notice',priv:'Privacy',get:'Get it free',note:'Opens the App Store',play:'Play a round now'};
-var ALT={de:['Spielauswahl','Jelly-Blöcke','Planeten-Jagd','Monster-Tausch','Frucht-Kette','Jelly-Rettung','Dino wachsen','Jelly-Sortieren','Fabel-Wege'],
-en:['Game selection','Block puzzle','Bubble shooter','Monster swap','Fruit chain','Jelly rescue','Dino merge','Color sort','Path puzzle']};
-var $=function(i){return document.getElementById(i)},de=JF_STORE.de,L=de?'de':'en';
-if(!de){document.documentElement.lang='en';document.title='Jelly Fiesta – 11 puzzles. 1 app.';
- document.querySelectorAll('[data-t]').forEach(function(e){var t=EN[e.dataset.t];if(t)e.innerHTML=t;});}
-$('shots').innerHTML=ALT[L].map(function(a,i){return '<li><img src="img/'+L+'_'+(i+1)+'.webp" width="600" height="1304" alt="'+a+'"'+(i>2?' loading="lazy"':'')+'></li>'}).join('');
-if(JF_STORE.android)$('note').textContent=de?'Zurzeit nur für iPhone und iPad':'Currently for iPhone and iPad only';
-if(/[?&]lang=/.test(location.search))$('play').search=location.search;
-})();
-</script>
+<script src="store.js?v=98afe5ba"></script>
+<script src="info.js?v=2610c802"></script>
 </body>
 </html>

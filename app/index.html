@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <base href="play/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jelly Fiesta – 11 Puzzles. 1 App.</title>
 <meta name="description" content="Elf Puzzlespiele in einer App. Kostenlos für iPhone und iPad.">
@@ -21,23 +23,31 @@
 @font-face{font-family:"Fredoka";src:url("fonts/fredoka.ttf") format("truetype");font-weight:300 700;font-display:swap}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;background:#03083a;overflow:hidden;overscroll-behavior:none}
-body{color:#eaf1ff;font:500 18px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--foot:calc(68px + env(safe-area-inset-bottom,0px))}
-#game{position:fixed;top:0;left:0;width:100%;height:calc(100% - var(--foot));display:block;touch-action:none}
-#insets{position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px)}
-#controls{position:fixed;inset:0 0 var(--foot) 0;pointer-events:none}
+body{color:#eaf1ff;font:500 18px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#game{position:fixed;top:0;left:0;width:100%;height:100%;display:block;touch-action:none}
+#insets{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#controls{position:fixed;inset:0;pointer-events:none}
 #controls button{position:absolute;background:transparent;appearance:none;border:0;border-radius:16px;padding:0;pointer-events:none}
 #controls button:focus-visible{outline:4px solid #fff;outline-offset:-3px}
 #notice{position:fixed;top:10px;left:50%;transform:translateX(-50%);pointer-events:none;padding:8px 14px;border-radius:12px;background:#1a1246;width:max-content;max-width:83%;font-size:14px;text-align:center}
 #notice:empty,#turn,#name-edit,#adband{display:none}
 #menu-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#loading{position:fixed;inset:0 0 var(--foot) 0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;background:#03083a}
+#loading{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;background:#03083a}
 #loading img{width:150px;height:150px;border-radius:34px}
 #track{width:220px;height:14px;border-radius:7px;background:#17124f;overflow:hidden}
 #bar{height:100%;width:0;background:#ffd34d;transition:width .2s}
-footer{position:fixed;left:0;right:0;bottom:0;z-index:6;height:var(--foot);box-sizing:border-box;padding:7px 12px env(safe-area-inset-bottom,0px);display:flex;gap:10px;background:#070a42}
-footer .get{box-sizing:border-box;flex:1;max-width:440px;min-height:0;height:54px;margin:0 auto;font-size:21px}
-#back{flex:0 0 54px;height:54px;border-radius:50%;border:2px solid #5b7cff;background:#1a2378;color:#fff;font:italic 700 25px/50px Georgia,serif;text-align:center;text-decoration:none;box-sizing:border-box}
-#card{position:fixed;inset:0 0 var(--foot) 0;z-index:5;display:grid;place-items:center;background:rgba(2,3,30,.78);padding:20px}
+/* the game has the whole screen like in the app; the two buttons lie in the free bottom corners, beside the boosters */
+footer{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;padding:0 8px;display:flex;align-items:flex-end;pointer-events:none}
+footer>*{pointer-events:auto}
+footer .get{box-sizing:border-box;margin:0 0 0 auto;width:min(70px,19vw);min-height:50px;padding:2px;border-width:2px;border-radius:18px;font-size:16px;line-height:1.05;text-align:center;white-space:pre-line;animation:none}
+#back{width:34px;height:34px;margin:0;border-radius:50%;border:2px solid #5b7cff;background:rgba(26,35,120,.85);color:#fff;font:italic 700 18px/30px Georgia,serif;text-align:center;text-decoration:none;box-sizing:border-box;position:relative}
+#back::after{content:"";position:absolute;inset:-9px}
+#card:not([hidden])~footer .get{visibility:hidden}
+/* a phone's browser lets sound start only after a tap: one tap starts the music and the game together */
+#sound{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:0 0 12vh;border:0;background:rgba(2,3,30,.5);color:#fff;touch-action:manipulation}
+#sound span{display:flex;align-items:center;gap:10px;min-height:74px;padding:4px 34px 4px 24px;border-radius:44px;border:3px solid #7dffb0;background:linear-gradient(#25d864,#0a9c3e 55%,#078035);box-shadow:inset 0 5px 8px rgba(255,255,255,.4),0 8px 30px rgba(0,0,0,.55);font:800 27px "Baloo 2",system-ui,sans-serif;white-space:nowrap;text-shadow:0 2px 3px rgba(0,50,20,.7)}
+#sound img{width:44px;height:44px}
+#card{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(2,3,30,.78);padding:20px}
 #card>div{width:min(380px,100%);box-sizing:border-box;padding:26px 22px;text-align:center;border:2px solid #5b7cff;border-radius:26px;background:#120d4c}
 #card h1{margin:0;font-size:36px;line-height:1.1;font-weight:800;color:#ffd34d}
 #card p{margin:10px 0 0;font-size:19px}
@@ -54,8 +64,9 @@ footer .get{box-sizing:border-box;flex:1;max-width:440px;min-height:0;height:54p
 <div id="turn"><span id="turntext"></span></div>
 <div id="loading"><img src="../img/icon.png" alt="Jelly Fiesta"><div id="track"><div id="bar"></div></div><div id="ltext"></div></div>
 <div id="card" role="dialog" aria-modal="true" aria-labelledby="c-title" hidden><div><h1 id="c-title"></h1><p id="c-sub"></p><a class="get" id="c-get" href="https://apps.apple.com/app/id6850311318"></a><button id="c-btn" type="button"></button></div></div>
+<button id="sound" type="button" hidden><span><img src="assets/ui_music.webp" alt=""><b></b></span></button>
 <footer><a id="back" href="../info.html">i</a><a class="get" id="get" href="https://apps.apple.com/app/id6850311318"></a></footer>
-<script src="../store.js?v=2beea27f"></script>
-<script src="game.min.js?v=cf1970fc"></script>
+<script src="../store.js?v=98afe5ba"></script>
+<script src="game.min.js?v=0be298fe"></script>
 </body>
 </html>
