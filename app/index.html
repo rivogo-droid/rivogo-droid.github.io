@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<base href="play/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jelly Fiesta – 11 Puzzles. 1 App.</title>
 <meta name="description" content="Elf Puzzlespiele in einer App. Kostenlos für iPhone und iPad.">
-<meta name="theme-color" content="#03083a">
 <meta name="apple-itunes-app" content="app-id=6850311318">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jelly Fiesta – 11 Puzzles. 1 App.">
@@ -13,83 +13,49 @@
 <meta property="og:image" content="https://rivogo-droid.github.io/app/img/share.jpg">
 <meta property="og:url" content="https://rivogo-droid.github.io/app/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/hero.webp" media="(max-width:699px)">
-<link rel="stylesheet" href="store.css">
+<meta name="theme-color" content="#03083a">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../store.css">
 <style>
-@font-face{font-family:"Baloo 2";src:url("fonts/baloo2.ttf") format("truetype");font-weight:400 800;font-display:swap}
-:root{--night:#03083a;--deep:#1b1257;--sun:#ffd34d;--text:#eaf1ff;--soft:#b9c8f2}
-*{box-sizing:border-box}
+@font-face{font-family:"Baloo 2";src:url("../fonts/baloo2.ttf") format("truetype");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Fredoka";src:url("fonts/fredoka.ttf") format("truetype");font-weight:300 700;font-display:swap}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:linear-gradient(var(--night),var(--night) 40vh,var(--deep));color:var(--text);font:500 18px/1.45 "Baloo 2",system-ui,sans-serif;padding-bottom:calc(118px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-.hero{position:relative;max-width:520px;margin:0 auto}
-.hero img{display:block;width:100%;height:auto;max-height:calc(100svh - 318px);min-height:270px;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
-h1{margin:0 20px;text-align:center;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}
-h1 b{color:var(--sun);font-weight:800}
-.lead{margin:6px auto 0;padding:0 24px;max-width:30em;text-align:center;color:var(--soft)}
-.play{display:flex;align-items:center;justify-content:center;max-width:400px;min-height:56px;margin:18px auto 0;width:calc(100% - 40px);border-radius:34px;border:2px solid #ffe59a;background:linear-gradient(#ffd34d,#f09a12);color:#3b1c00;font-size:21px;font-weight:800;text-decoration:none}
-.play:active{transform:scale(.97)}
-h2{margin:44px 20px 14px;text-align:center;font-size:27px;line-height:1.15;font-weight:800;text-wrap:balance}
-.shots{display:flex;gap:14px;margin:0;padding:4px max(20px,calc(50vw - 560px)) 18px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;scrollbar-width:none}
-.shots::-webkit-scrollbar{display:none}
-.shots li{flex:0 0 min(66vw,270px);scroll-snap-align:center}
-.shots img{display:block;width:100%;height:auto;border-radius:22px;background:#140c4a;box-shadow:0 10px 26px rgba(0,0,20,.45)}
-.facts{list-style:none;margin:26px auto 0;padding:0 24px;max-width:460px}
-.facts li{padding:13px 0;border-top:1px solid rgba(185,200,242,.22)}
-.facts li:first-child{border:0}
-.facts b{display:block;font-size:20px;font-weight:700;line-height:1.25}
-.facts span{color:var(--soft);font-size:16px}
-footer{margin:34px 20px 0;text-align:center;font-size:15px;color:var(--soft)}
-footer a{color:inherit;display:inline-block;padding:10px 8px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:26px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#070a42 26px);text-align:center}
-.note{margin:7px 0 0;font-size:14px;line-height:1.3;color:var(--soft)}
-@media(min-width:700px){
- .hero{max-width:none}
- .hero img{width:min(100%,calc(62vh*1.444));max-height:none;min-height:0;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
- .shots li{flex-basis:250px}
- .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;max-width:940px}
- .facts li,.facts li:first-child{border:0}
-}
+html,body{height:100%;margin:0;background:#03083a;overflow:hidden;overscroll-behavior:none}
+body{color:#eaf1ff;font:500 18px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;--foot:calc(68px + env(safe-area-inset-bottom,0px))}
+#game{position:fixed;top:0;left:0;width:100%;height:calc(100% - var(--foot));display:block;touch-action:none}
+#insets{position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px)}
+#controls{position:fixed;inset:0 0 var(--foot) 0;pointer-events:none}
+#controls button{position:absolute;background:transparent;appearance:none;border:0;border-radius:16px;padding:0;pointer-events:none}
+#controls button:focus-visible{outline:4px solid #fff;outline-offset:-3px}
+#notice{position:fixed;top:10px;left:50%;transform:translateX(-50%);pointer-events:none;padding:8px 14px;border-radius:12px;background:#1a1246;width:max-content;max-width:83%;font-size:14px;text-align:center}
+#notice:empty,#turn,#name-edit,#adband{display:none}
+#menu-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#loading{position:fixed;inset:0 0 var(--foot) 0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;background:#03083a}
+#loading img{width:150px;height:150px;border-radius:34px}
+#track{width:220px;height:14px;border-radius:7px;background:#17124f;overflow:hidden}
+#bar{height:100%;width:0;background:#ffd34d;transition:width .2s}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:6;height:var(--foot);box-sizing:border-box;padding:7px 12px env(safe-area-inset-bottom,0px);display:flex;gap:10px;background:#070a42}
+footer .get{box-sizing:border-box;flex:1;max-width:440px;min-height:0;height:54px;margin:0 auto;font-size:21px}
+#back{flex:0 0 54px;height:54px;border-radius:50%;border:2px solid #5b7cff;background:#1a2378;color:#fff;font:italic 700 25px/50px Georgia,serif;text-align:center;text-decoration:none;box-sizing:border-box}
+#card{position:fixed;inset:0 0 var(--foot) 0;z-index:5;display:grid;place-items:center;background:rgba(2,3,30,.78);padding:20px}
+#card>div{width:min(380px,100%);box-sizing:border-box;padding:26px 22px;text-align:center;border:2px solid #5b7cff;border-radius:26px;background:#120d4c}
+#card h1{margin:0;font-size:36px;line-height:1.1;font-weight:800;color:#ffd34d}
+#card p{margin:10px 0 0;font-size:19px}
+#card .get{box-sizing:border-box;margin-top:20px}
+#card p:empty{display:none}
+#card button{width:100%;min-height:56px;margin-top:20px;border-radius:30px;border:2px solid #6f8dff;background:#253aa8;color:#fff;font:700 20px "Baloo 2",system-ui,sans-serif}
 </style>
 </head>
 <body>
-<header class="hero">
-<picture><source media="(min-width:700px)" srcset="img/hero_wide.webp"><img src="img/hero.webp" width="1080" height="1440" alt="Jelly Fiesta"></picture>
-</header>
-<main>
-<h1 data-t="h1">11 Puzzles. <b>1 App.</b></h1>
-<p class="lead" data-t="lead">Blöcke platzen lassen, Früchte verbinden, Jellys retten.</p>
-<a class="play" id="play" href="play/" data-t="play">Jetzt 1 Runde spielen</a>
-<h2 data-t="shots">So sieht das Spiel aus</h2>
-<ul class="shots" id="shots"></ul>
-<ul class="facts">
-<li><b data-t="f1">Über 1.000 Level</b><span data-t="f1s">Und jeden Tag eine neue Tageschallenge.</span></li>
-<li><b data-t="f2">Geht auch ohne WLAN</b><span data-t="f2s">Im Bus, im Flugzeug, überall.</span></li>
-<li><b data-t="f3">Kostenlos</b><span data-t="f3s">Für iPhone und iPad. Mit Werbung.</span></li>
-</ul>
-</main>
-<footer><a href="../jelly/privacy.html#imprint" data-t="imp">Impressum</a><a href="../jelly/privacy.html" data-t="priv">Datenschutz</a></footer>
-<div class="bar">
-<a class="get" id="get" href="https://apps.apple.com/app/id6850311318" data-t="get">Kostenlos laden</a>
-<p class="note" id="note" data-t="note">Öffnet den App Store</p>
-</div>
-<script src="store.js"></script>
-<script>
-(function(){
-var EN={h1:'11 puzzles. <b>1 app.</b>',lead:'Pop blocks, link fruits, rescue the Jellies.',shots:'See the game',
-f1:'Over 1,000 levels',f1s:'Plus a new daily challenge every day.',f2:'Works without Wi-Fi',f2s:'On the bus, on a plane, anywhere.',
-f3:'Free',f3s:'For iPhone and iPad. Contains ads.',imp:'Legal notice',priv:'Privacy',get:'Get it free',note:'Opens the App Store',play:'Play a round now'};
-var ALT={de:['Spielauswahl','Jelly-Blöcke','Planeten-Jagd','Monster-Tausch','Frucht-Kette','Jelly-Rettung','Dino wachsen','Jelly-Sortieren','Fabel-Wege'],
-en:['Game selection','Block puzzle','Bubble shooter','Monster swap','Fruit chain','Jelly rescue','Dino merge','Color sort','Path puzzle']};
-var $=function(i){return document.getElementById(i)},de=JF_STORE.de,L=de?'de':'en';
-if(!de){document.documentElement.lang='en';document.title='Jelly Fiesta – 11 puzzles. 1 app.';
- document.querySelectorAll('[data-t]').forEach(function(e){var t=EN[e.dataset.t];if(t)e.innerHTML=t;});}
-$('shots').innerHTML=ALT[L].map(function(a,i){return '<li><img src="img/'+L+'_'+(i+1)+'.webp" width="600" height="1304" alt="'+a+'"'+(i>2?' loading="lazy"':'')+'></li>'}).join('');
-if(JF_STORE.android)$('note').textContent=de?'Zurzeit nur für iPhone und iPad':'Currently for iPhone and iPad only';
-if(/[?&]lang=/.test(location.search))$('play').search=location.search;
-})();
-</script>
+<div id="adband" hidden></div><div id="insets"></div>
+<canvas id="game"></canvas>
+<div id="controls" role="group"></div><div id="menu-info" aria-live="polite"></div><div id="notice" role="status"></div>
+<div id="name-edit" hidden><h2 id="name-title"></h2><input id="name-input"><p id="name-hint"></p><button id="name-cancel"></button><button id="name-ok"></button></div>
+<div id="turn"><span id="turntext"></span></div>
+<div id="loading"><img src="../img/icon.png" alt="Jelly Fiesta"><div id="track"><div id="bar"></div></div><div id="ltext"></div></div>
+<div id="card" role="dialog" aria-modal="true" aria-labelledby="c-title" hidden><div><h1 id="c-title"></h1><p id="c-sub"></p><a class="get" id="c-get" href="https://apps.apple.com/app/id6850311318"></a><button id="c-btn" type="button"></button></div></div>
+<footer><a id="back" href="../info.html">i</a><a class="get" id="get" href="https://apps.apple.com/app/id6850311318"></a></footer>
+<script src="../store.js"></script>
+<script src="game.min.js"></script>
 </body>
 </html>
